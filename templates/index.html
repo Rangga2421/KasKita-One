@@ -1,0 +1,161 @@
+
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#f6f8f5">
+
+    <title>KasKita One — Finance for every community</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}">
+</head>
+
+<body>
+
+<div id="toast" class="toast"></div>
+
+<section id="authView" class="auth-shell">
+
+    <div class="auth-hero">
+        <div class="brand">
+            <span class="brand-mark">k.</span>
+            <b>KasKita <i>One</i></b>
+        </div>
+
+        <div class="hero-copy">
+            <span class="eyebrow">ONE PLATFORM · MANY COMMUNITIES</span>
+
+            <h1>Urus kas<br><em>bareng-bareng.</em></h1>
+
+            <p>
+                Satu ruang keuangan untuk kelas, angkatan,
+                organisasi, UKM, kepanitiaan, dan komunitas apa pun.
+            </p>
+
+            <div class="hero-tags">
+                <span>✳ Kelas</span>
+                <span>⌂ Organisasi</span>
+                <span>↗ Komunitas</span>
+            </div>
+        </div>
+
+        <div class="hero-foot">
+            FINANCE MANAGEMENT, MADE SIMPLE
+        </div>
+    </div>
+
+    <div class="auth-panel">
+        <div class="auth-card">
+
+            <div class="mobile-brand brand">
+                <span class="brand-mark">k.</span>
+                <b>KasKita <i>One</i></b>
+            </div>
+
+            <div id="authContent"></div>
+
+        </div>
+    </div>
+
+</section>
+
+<div id="appView" class="app hidden">
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand side-brand">
+            <span class="brand-mark">k.</span>
+
+            <div>
+                <b>KasKita <i>One</i></b>
+                <small>FINANCE SPACE</small>
+            </div>
+        </div>
+
+        <div class="space-switch" id="spaceSwitch"></div>
+
+        <div class="nav-label">RUANG KERJA</div>
+
+        <nav id="nav"></nav>
+
+        <div class="side-bottom">
+
+            <div class="side-tip">
+                <b>Keuangan transparan ✳</b>
+                <p>Semua catatan tersimpan dalam ruang kas ini.</p>
+            </div>
+
+            <div class="user-mini">
+
+                <div class="avatar" id="avatar">U</div>
+
+                <div class="user-meta">
+                    <b id="userName">Pengguna</b>
+                    <small id="userRole">Anggota</small>
+                </div>
+
+                <button class="logout" id="logout" title="Keluar">
+                    ↪
+                </button>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <button id="mobileMenu" class="mobile-menu">
+                ☰
+            </button>
+
+            <div>
+                <small>
+                    WORKSPACE / <span id="crumb">DASHBOARD</span>
+                </small>
+
+                <h2 id="pageTitle">Dashboard</h2>
+            </div>
+
+            <div class="top-right">
+                <span id="today"></span>
+                <div class="avatar top-avatar" id="topAvatar">U</div>
+            </div>
+
+        </header>
+
+        <section id="page" class="page"></section>
+
+        <footer>
+            © 2026 KasKita One
+            <span>Made for every community ✳</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<div class="modal-backdrop hidden" id="modalBackdrop">
+
+    <div class="modal">
+
+        <button class="modal-x" id="modalClose">×</button>
+
+        <div id="modalContent"></div>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static',filename='app.js') }}"></script>
+
+</body>
+</html>

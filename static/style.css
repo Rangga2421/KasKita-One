@@ -1,0 +1,1698 @@
+
+/* =========================================================
+   01. VARIABEL DAN PENGATURAN DASAR
+   ========================================================= */
+
+:root {
+    --ink: #202c27;
+    --muted: #84918a;
+    --line: #e8ede7;
+    --paper: #f6f8f5;
+    --white: #fff;
+    --green: #28644b;
+    --green2: #eaf2ec;
+    --orange: #d49a68;
+    --red: #b85b55;
+    --shadow: 0 18px 55px #263b2b12;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: 0;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* =========================================================
+   02. BRAND DAN IDENTITAS APLIKASI
+   ========================================================= */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    font-family: Manrope, sans-serif;
+    font-size: 18px;
+}
+
+.brand i {
+    font-style: normal;
+    color: #78a182;
+}
+
+.brand-mark {
+    display: grid;
+    place-items: center;
+    width: 39px;
+    height: 39px;
+    border-radius: 13px;
+    background: var(--green);
+    color: white;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.eyebrow,
+.nav-label {
+    font-size: 10px;
+    letter-spacing: 1.6px;
+    font-weight: 800;
+    color: #90a096;
+}
+
+
+/* =========================================================
+   03. HALAMAN AUTENTIKASI
+   ========================================================= */
+
+.auth-shell {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #fff;
+}
+
+.auth-hero {
+    padding: 42px 9%;
+    background: radial-gradient(circle at 85% 20%, #426c5140, transparent 30%), linear-gradient(145deg, #193d30, #24563f 65%, #2d654a);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+}
+
+.auth-hero:after {
+    content: 'k.';
+    position: absolute;
+    right: 2%;
+    bottom: -22%;
+    font: 800 420px Manrope;
+    color: #ffffff09;
+}
+
+.auth-hero .brand-mark {
+    background: #ffffff20;
+}
+
+.auth-hero .brand i {
+    color: #b9d6bd;
+}
+
+.hero-copy {
+    margin: auto 0;
+    max-width: 520px;
+    z-index: 1;
+}
+
+.hero-copy .eyebrow {
+    color: #b5d2bd;
+}
+
+.hero-copy h1 {
+    font: 800 clamp(46px, 6vw, 76px)/1.05 Manrope;
+    margin: 22px 0;
+}
+
+.hero-copy h1 em {
+    color: #b6d2b8;
+    font-style: normal;
+}
+
+.hero-copy p {
+    color: #d2e0d5;
+    line-height: 1.8;
+    max-width: 440px;
+    font-size: 16px;
+}
+
+.hero-tags {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.hero-tags span {
+    border: 1px solid #ffffff35;
+    padding: 9px 14px;
+    border-radius: 30px;
+    font-size: 12px;
+}
+
+.hero-foot {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #b7cfc0;
+    z-index: 1;
+}
+
+
+/* =========================================================
+   04. FORMULIR LOGIN DAN REGISTRASI
+   ========================================================= */
+
+.auth-panel {
+    display: grid;
+    place-items: center;
+    padding: 36px;
+}
+
+.auth-card {
+    width: min(440px, 100%);
+}
+
+.auth-card h2 {
+    font: 800 34px Manrope;
+    margin: 12px 0;
+}
+
+.auth-card > p,
+.auth-card .sub {
+    color: var(--muted);
+    line-height: 1.6;
+    margin: 0 0 28px;
+}
+
+.auth-card label,
+.field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin: 15px 0 7px;
+}
+
+.auth-card input,
+.field input,
+.field select,
+.field textarea {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    background: #fbfcfa;
+    outline: none;
+    color: var(--ink);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #83a78c !important;
+    box-shadow: 0 0 0 3px #dcebe0;
+}
+
+.auth-switch {
+    display: flex;
+    gap: 8px;
+    margin: 22px 0 15px;
+    border-bottom: 1px solid var(--line);
+}
+
+.auth-switch button {
+    padding: 10px 3px;
+    background: none;
+    color: var(--muted);
+    font-weight: 700;
+}
+
+.auth-switch button.active {
+    color: var(--green);
+    border-bottom: 2px solid var(--green);
+}
+
+.demo {
+    background: #f3f7f2;
+    border: 1px solid var(--line);
+    padding: 13px 15px;
+    border-radius: 12px;
+    margin-top: 22px;
+    font-size: 12px;
+    line-height: 1.8;
+    color: #65746b;
+}
+
+.mobile-brand {
+    display: none;
+}
+
+
+/* =========================================================
+   05. LAYOUT UTAMA APLIKASI
+   ========================================================= */
+
+.app {
+    min-height: 100vh;
+}
+
+
+/* =========================================================
+   06. SIDEBAR DAN NAVIGASI
+   ========================================================= */
+
+.sidebar {
+    width: 270px;
+    background: #fff;
+    border-right: 1px solid var(--line);
+    position: fixed;
+    inset: 0 auto 0 0;
+    padding: 25px 18px;
+    display: flex;
+    flex-direction: column;
+    z-index: 5;
+}
+
+.side-brand {
+    padding: 0 7px 25px;
+}
+
+.side-brand small {
+    display: block;
+    font: 700 9px 'DM Sans';
+    letter-spacing: 1.7px;
+    color: #9aa79f;
+    margin-top: 3px;
+}
+
+.space-switch {
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 13px;
+    margin-bottom: 28px;
+    cursor: pointer;
+    background: #fbfcfa;
+}
+
+.space-switch small {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    margin-bottom: 5px;
+}
+
+.space-switch b {
+    font-size: 13px;
+}
+
+.space-switch span {
+    float: right;
+    color: var(--green);
+}
+
+.nav-label {
+    padding: 0 10px 12px;
+}
+
+#nav {
+    display: grid;
+    gap: 5px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    text-align: left;
+    padding: 12px 13px;
+    border-radius: 10px;
+    background: transparent;
+    color: #718077;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.nav-item span {
+    width: 19px;
+    font-size: 17px;
+    text-align: center;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    background: #edf4ee;
+    color: var(--green);
+}
+
+
+/* =========================================================
+   07. BAGIAN BAWAH SIDEBAR DAN PROFIL PENGGUNA
+   ========================================================= */
+
+.side-bottom {
+    margin-top: auto;
+}
+
+.side-tip {
+    background: #f2f6f1;
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 15px;
+}
+
+.side-tip b {
+    font-size: 12px;
+}
+
+.side-tip p {
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--muted);
+    margin: 6px 0 0;
+}
+
+.user-mini {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-top: 1px solid var(--line);
+    padding: 16px 4px 0;
+}
+
+.avatar {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: #e6efe7;
+    color: var(--green);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+}
+
+.user-meta {
+    min-width: 0;
+    flex: 1;
+}
+
+.user-meta b {
+    display: block;
+    font-size: 12px;
+}
+
+.user-meta small {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.logout {
+    background: #fff3f1;
+    color: var(--red);
+    border-radius: 9px;
+    width: 34px;
+    height: 34px;
+    font-size: 18px;
+}
+
+
+/* =========================================================
+   08. HEADER DAN KONTEN UTAMA
+   ========================================================= */
+
+.main {
+    margin-left: 270px;
+    min-height: 100vh;
+    padding: 0 38px 20px;
+}
+
+.topbar {
+    height: 94px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.topbar small {
+    font-size: 9px;
+    letter-spacing: 1.4px;
+    color: #99a49d;
+    font-weight: 800;
+}
+
+.topbar h2 {
+    font: 800 19px Manrope;
+    margin: 4px 0 0;
+}
+
+.top-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.top-avatar {
+    width: 34px;
+    height: 34px;
+}
+
+.mobile-menu {
+    display: none;
+}
+
+.page {
+    max-width: 1400px;
+    margin: 30px auto;
+}
+
+
+/* =========================================================
+   09. DASHBOARD DAN RINGKASAN
+   ========================================================= */
+
+.welcome {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    align-items: flex-end;
+    margin-bottom: 25px;
+}
+
+.welcome h1 {
+    font: 800 clamp(25px, 3vw, 34px) Manrope;
+    margin: 8px 0;
+}
+
+.welcome p {
+    color: var(--muted);
+    margin: 0;
+    font-size: 13px;
+}
+
+.actions {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.stat-card,
+.panel,
+.balance {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    padding: 19px;
+}
+
+.stat-card small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.stat-card strong {
+    display: block;
+    font: 800 25px Manrope;
+    margin: 13px 0 4px;
+}
+
+.stat-card span {
+    font-size: 10px;
+    color: #9aa59d;
+}
+
+
+/* =========================================================
+   10. PANEL DASHBOARD DAN SALDO
+   ========================================================= */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 16px;
+}
+
+.panel h3 {
+    font: 700 15px Manrope;
+    margin: 0 0 5px;
+}
+
+.panel .muted {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.balance {
+    background: linear-gradient(140deg, #245a41, #337451);
+    color: white;
+    border: 0;
+    margin-bottom: 14px;
+}
+
+.balance small {
+    font-size: 10px;
+    letter-spacing: 1.4px;
+    color: #c4ddca;
+}
+
+.balance strong {
+    display: block;
+    font: 800 29px Manrope;
+    margin: 13px 0;
+}
+
+.balance span {
+    font-size: 10px;
+    color: #d4e4d7;
+}
+
+.mini-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.mini-stats div {
+    background: white;
+    border: 1px solid var(--line);
+    padding: 15px;
+    border-radius: 12px;
+}
+
+.mini-stats small {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.mini-stats b {
+    display: block;
+    margin-top: 7px;
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   11. GRAFIK DAN LEGEND (keterangan warna grafik)
+   ========================================================= */
+
+
+.bar-chart {
+    min-height: 190px;
+    height: 190px;
+    display: flex;
+    align-items: stretch;
+    gap: 14px;
+    padding: 15px 10px 0;
+    border-bottom: 1px solid var(--line);
+    overflow-x: auto;
+}
+
+.bar-group {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    position: relative;
+    gap: 9px;
+}
+
+.bar-pair {
+    width: 100%;
+    height: 145px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 6px;
+}
+
+.bar {
+    width: 30%;
+    max-width: 25px;
+    min-width: 7px;
+    border-radius: 5px 5px 0 0;
+    min-height: 3px;
+    background: #78a88a;
+    transition: height 0.3s ease;
+}
+
+.bar.expense {
+    background: #d9b38f;
+}
+
+.bar-label {
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+    padding-bottom: 7px;
+}
+
+.chart-legend {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: 12px 0 20px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.chart-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.chart-legend i {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    display: inline-block;
+}
+
+.legend-income {
+    background: #78a88a;
+}
+
+.legend-expense {
+    background: #d9b38f;
+}
+
+.chart-details {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.chart-detail-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    min-width: 0;
+    font-size: 12px;
+}
+
+.chart-detail-row b {
+    margin-bottom: 3px;
+}
+
+.income-text {
+    color: var(--success);
+    overflow-wrap: anywhere;
+}
+
+.expense-text {
+    color: var(--danger);
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+    .bar-chart {
+        gap: 8px;
+        padding-left: 4px;
+        padding-right: 4px;
+    }
+
+    .chart-details {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* =========================================================
+   12. TABEL
+   ========================================================= */
+
+.table-panel {
+    margin-top: 17px;
+}
+
+.table-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.table-wrap {
+    overflow: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 580px;
+}
+
+th {
+    text-align: left;
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: #99a49d;
+    padding: 11px;
+    border-bottom: 1px solid var(--line);
+}
+
+td {
+    font-size: 12px;
+    padding: 13px 11px;
+    border-bottom: 1px solid #f0f2ef;
+}
+
+td small {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 4px;
+}
+
+
+/* =========================================================
+   14. STATUS DAN AKSI TABEL
+   ========================================================= */
+
+.status {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: #f2f4f1;
+    color: #718078;
+    font-size: 10px;
+}
+
+.status.ok {
+    background: #e9f4eb;
+    color: #43805a;
+}
+
+.status.wait {
+    background: #fff4e8;
+    color: #b47c43;
+}
+
+.status.no {
+    background: #fff0ee;
+    color: #b65b55;
+}
+
+.row-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.row-actions button {
+    font-size: 11px;
+    padding: 7px 9px;
+    border-radius: 8px;
+    background: var(--green2);
+    color: var(--green);
+}
+
+.row-actions .reject {
+    background: #fff1ef;
+    color: var(--red);
+}
+
+
+/* =========================================================
+   15. HEADING, TOOLBAR, DAN FORMULIR
+   ========================================================= */
+
+.page-heading {
+    margin-bottom: 20px;
+}
+
+.page-heading h1 {
+    font: 800 28px Manrope;
+    margin: 8px 0;
+}
+
+.page-heading p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.toolbar input {
+    max-width: 320px;
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.field {
+    margin: 12px 0;
+}
+
+.invite-code {
+    font: 800 22px Manrope;
+    letter-spacing: 3px;
+    color: var(--green);
+    background: #eff5ef;
+    padding: 13px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+
+/* =========================================================
+   16. KONDISI KOSONG DAN NOTIFIKASI
+   ========================================================= */
+
+.empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 30px;
+}
+
+.toast {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translate(-50%, 20px);
+    opacity: 0;
+    background: #203b2d;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-size: 12px;
+    z-index: 20;
+    transition: .25s;
+    pointer-events: none;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+
+/* =========================================================
+   17. MODAL DAN POP-UP
+   ========================================================= */
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: #16251d88;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    z-index: 15;
+}
+
+.modal {
+    width: min(510px, 100%);
+    background: white;
+    border-radius: 17px;
+    padding: 27px;
+    position: relative;
+    max-height: 90vh;
+    overflow: auto;
+}
+
+.modal h2 {
+    font: 800 22px Manrope;
+    margin: 8px 0;
+}
+
+.modal p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.modal-x {
+    position: absolute;
+    right: 17px;
+    top: 14px;
+    background: #f2f5f1;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    font-size: 19px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.modal .field {
+    margin: 14px 0;
+}
+
+.modal hr {
+    border: 0;
+    border-top: 1px solid var(--line);
+    margin: 18px 0;
+}
+
+.modal h3 {
+    font: 700 15px Manrope;
+    margin: 10px 0;
+}
+
+
+/* =========================================================
+   18. PILIHAN DAN SWITCH CARD
+   ========================================================= */
+
+.switch-list {
+    display: grid;
+    gap: 9px;
+}
+
+.switch-card {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    text-align: left;
+}
+
+.switch-card > span:first-child {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+}
+
+.switch-card > span:last-child {
+    flex-shrink: 0;
+}
+
+.switch-card button {
+    position: relative;
+    z-index: 2;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.switch-card:hover {
+    border-color: #9ab69f;
+    background: #f8fbf7;
+}
+
+.switch-card small {
+    display: block;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+.switch-card b {
+    font-size: 13px;
+}
+
+.copy-code {
+    border: 0;
+    background: var(--green2);
+    color: var(--green);
+    padding: 9px 12px;
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   19. METODE PEMBAYARAN
+   ========================================================= */
+
+.payment-method-item {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px;
+    margin: 12px 0;
+    background: #fbfcfa;
+}
+
+.payment-method-item .field {
+    margin: 8px 0;
+}
+
+.payment-method-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.payment-method-card {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px;
+    background: #fbfcfa;
+}
+
+.payment-method-card b,
+.payment-method-card small {
+    display: block;
+}
+
+.payment-method-card small {
+    color: var(--muted);
+    margin: 4px 0 9px;
+}
+
+.payment-method-card p {
+    font-size: 12px;
+    margin: 6px 0;
+    color: var(--ink);
+}
+
+.payment-method-card a {
+    color: var(--green);
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   20. GRAFIK DENGAN ANGKA
+   ========================================================= */
+
+.bar-group {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-end;
+    gap: 4px;
+    min-width: 0;
+}
+
+.bar-values {
+    height: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 1px;
+    overflow: hidden;
+}
+
+.bar-values small {
+    font-size: 8px;
+    line-height: 1.1;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.bar-pair {
+    height: calc(100% - 52px);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 4px;
+}
+
+.bar-pair .bar {
+    width: 12px;
+    min-height: 3px;
+    border-radius: 5px 5px 0 0;
+    background: var(--green);
+}
+
+.bar-pair .bar.expense {
+    background: #d9b38f;
+}
+
+
+/* =========================================================
+   21. FOOTER
+   ========================================================= */
+
+footer {
+    border-top: 1px solid var(--line);
+    padding: 20px 0;
+    color: #9aa49d;
+    font-size: 10px;
+    display: flex;
+    justify-content: space-between;
+}
+
+footer span {
+    color: #839187;
+}
+
+
+/* =========================================================
+   22. RESPONSIVE TABLET
+   ========================================================= */
+
+@media (max-width: 1050px) {
+    .sidebar {
+        width: 235px;
+    }
+
+    .main {
+        margin-left: 235px;
+        padding: 0 24px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+/* =========================================================
+   23. RESPONSIVE MOBILE
+   ========================================================= */
+
+@media (max-width: 760px) {
+    .auth-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-hero {
+        display: none;
+    }
+
+    .auth-panel {
+        min-height: 100vh;
+        padding: 25px;
+    }
+
+    .mobile-brand {
+        display: flex;
+        margin-bottom: 40px;
+    }
+
+    .sidebar {
+        transform: translateX(-100%);
+        transition: .25s;
+        width: 280px;
+        box-shadow: var(--shadow);
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 0 17px;
+    }
+
+    .topbar {
+        height: 78px;
+        gap: 12px;
+    }
+
+    .mobile-menu {
+        display: block;
+        background: #eaf2ec;
+        color: var(--green);
+        padding: 9px 11px;
+        border-radius: 9px;
+    }
+
+    .topbar > div:nth-child(2) {
+        flex: 1;
+    }
+
+    .top-right {
+        gap: 8px;
+    }
+
+    .top-right #today {
+        display: none;
+    }
+
+    .page {
+        margin: 22px auto;
+    }
+
+    .welcome {
+        display: block;
+    }
+
+    .welcome .actions {
+    margin-top: 17px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        gap: 9px;
+    }
+
+    .stat-card {
+        padding: 14px;
+    }
+
+    .stat-card strong {
+        font-size: 21px;
+    }
+
+    .page-heading h1 {
+        font-size: 24px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    footer {
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+}
+
+
+/* =========================================================
+   24. RESPONSIVE FITUR TAMBAHAN
+   ========================================================= */
+
+@media (max-width: 760px) {
+    .payment-method-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .bar-values small {
+        font-size: 7px;
+    }
+}
+
+
+/* =========================================================
+   25. PERBAIKAN SIDEBAR DAN TOMBOL LOGOUT
+   ========================================================= */
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    min-height: 0;
+    overflow: hidden;
+}
+
+#nav {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.side-bottom {
+    flex-shrink: 0;
+    margin-top: auto;
+    position: relative;
+    z-index: 5;
+    background: var(--white);
+}
+
+.user-mini {
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.logout {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+/* TOMBOL AKSI */
+.btn-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 15px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: var(--green);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-btn:hover {
+    background: var(--green2);
+    color: var(--green);
+    border-color: var(--green);
+}
+
+.btn-btn:active {
+    transform: scale(0.97);
+}
+
+.btn-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   TOMBOL APLIKASI
+   ========================================================= */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 16px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+}
+
+.btn-primary {
+    background: var(--green);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: var(--green-dark, #176b45);
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+.btn-light {
+    background: var(--green2);
+    color: var(--green);
+    border-color: transparent;
+}
+
+.btn-light:hover {
+    background: var(--green);
+    color: #fff;
+}
+
+.btn-block {
+    display: flex;
+    width: 100%;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+
+.btn-danger {
+    background: #dc5555;
+    color: #ffffff;
+    border: 1px solid #dc5555;
+    border-radius: 9px;
+    transition: all 0.2s ease;
+}
+
+.btn-danger:hover {
+    background: #c63f3f;
+    border-color: #c63f3f;
+    color: #ffffff;
+}
+
+.btn-danger:active {
+    transform: scale(0.97);
+}
+
+
+.member-results {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 8px;
+    max-height: 180px;
+    overflow-y: auto;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 6px;
+}
+
+.member-option {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    width: 100%;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+}
+
+.member-option:hover {
+    background: var(--surface);
+}
+
+.member-option small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+
+/* =========================================
+   16. DARK THEME - KASKITA ONE
+   ========================================= */
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+
+    --ink: #e5eee8;
+    --muted: #9aaea2;
+    --line: #2d4035;
+    --paper: #111b16;
+    --white: #19271f;
+
+    --green: #78b28d;
+    --green-dark: #659b79;
+    --green-soft: #233c2c;
+    --green-pale: #1d3024;
+
+    --orange: #d9a779;
+    --red: #e17b72;
+
+    --shadow: 0 18px 55px #00000035;
+}
+
+html[data-theme="dark"] body {
+    background: var(--paper);
+    color: var(--ink);
+}
+
+html[data-theme="dark"] .sidebar,
+html[data-theme="dark"] .panel,
+html[data-theme="dark"] .stat-card,
+html[data-theme="dark"] .mini-stats div,
+html[data-theme="dark"] .modal,
+html[data-theme="dark"] .auth-shell {
+    background: var(--white);
+    color: var(--ink);
+}
+
+html[data-theme="dark"] .main,
+html[data-theme="dark"] .page {
+    color: var(--ink);
+}
+
+html[data-theme="dark"] .space-switch,
+html[data-theme="dark"] .demo,
+html[data-theme="dark"] .side-tip,
+html[data-theme="dark"] .switch-card,
+html[data-theme="dark"] .modal-x {
+    background: #223329;
+    color: var(--ink);
+    border-color: var(--line);
+}
+
+html[data-theme="dark"] .nav-item {
+    color: #a8b9ad;
+}
+
+html[data-theme="dark"] .nav-item:hover,
+html[data-theme="dark"] .nav-item.active {
+    background: #294333;
+    color: #a5d5b2;
+}
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] .auth-card input,
+html[data-theme="dark"] .field input,
+html[data-theme="dark"] .field select,
+html[data-theme="dark"] .field textarea {
+    background: #142119;
+    color: var(--ink);
+    border-color: var(--line);
+}
+
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+    color: #718579;
+}
+
+html[data-theme="dark"] table td {
+    border-bottom-color: var(--line);
+    color: var(--ink);
+}
+
+html[data-theme="dark"] th {
+    border-bottom-color: var(--line);
+    color: #9aafa0;
+}
+
+html[data-theme="dark"] .status {
+    background: #29382f;
+    color: #b6c7ba;
+}
+
+html[data-theme="dark"] .status.ok {
+    background: #234532;
+    color: #9bd5aa;
+}
+
+html[data-theme="dark"] .status.wait {
+    background: #493923;
+    color: #e5bd83;
+}
+
+html[data-theme="dark"] .status.no {
+    background: #482b2a;
+    color: #efa09a;
+}
+
+html[data-theme="dark"] .btn-light,
+html[data-theme="dark"] .copy-code,
+html[data-theme="dark"] .row-actions button {
+    background: #294333;
+    color: #b4dfbf;
+}
+
+html[data-theme="dark"] .btn-danger,
+html[data-theme="dark"] .row-actions .reject {
+    background: #482b2a;
+    color: #efa09a;
+}
+
+html[data-theme="dark"] .avatar {
+    background: #294333;
+    color: #b4dfbf;
+}
+
+html[data-theme="dark"] .logout {
+    background: #482b2a;
+    color: #efa09a;
+}
+
+html[data-theme="dark"] .topbar {
+    border-bottom-color: var(--line);
+}
+
+html[data-theme="dark"] .auth-panel {
+    background: var(--white);
+}
+
+html[data-theme="dark"] .auth-card h2,
+html[data-theme="dark"] .page-heading h1,
+html[data-theme="dark"] .welcome h1,
+html[data-theme="dark"] .panel h3 {
+    color: var(--ink);
+}
+
+html[data-theme="dark"] .modal-backdrop {
+    background: #000000aa;
+}
+
+html[data-theme="dark"] .modal-x {
+    color: var(--ink);
+}
+
+html[data-theme="dark"] .invite-code {
+    background: #233c2c;
+    color: #a5d5b2;
+}
+
+html[data-theme="dark"] .btn-primary {
+    background: #397451;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .btn-primary:hover {
+    background: #46845e;
+}
+
+html[data-theme="dark"] input:focus,
+html[data-theme="dark"] select:focus,
+html[data-theme="dark"] textarea:focus {
+    border-color: #78b28d !important;
+    box-shadow: 0 0 0 3px #78b28d30;
+}
+
+#forgotButton {
+    margin-top: 14px;
+}
+
+#forgotButton,
+#backLogin {
+    margin-top: 14px;
+}
